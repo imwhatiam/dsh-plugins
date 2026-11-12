@@ -7,13 +7,6 @@
     "tools": ["render_view", "validate_view"],
     "events": []
   },
-  "dsh-superpowers": {
-    "imports": ["@deepseek-ai/dsh-llm", "@deepseek-ai/dsh-skill"],
-    "services": ["tools", "skills", "agents", "logger"],
-    "slots": [],
-    "tools": [],
-    "events": ["agent/pre-step"]
-  },
   "dsh-view-background-jobs": {
     "imports": [],
     "services": ["slots", "locale", "jobs", "uiWorkspace", "remote"],

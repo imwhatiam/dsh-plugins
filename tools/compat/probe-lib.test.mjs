@@ -28,22 +28,19 @@ test('parseDumpConfigRows reads id and quoted name lines', () => {
   const text = [
     '- id: mosaic',
     "  name: 'dsh-mosaic'",
-    '- id: superpowers',
-    "  name: 'dsh-superpowers'",
     '- id: background-jobs',
     "  name: 'dsh-view-background-jobs'",
   ].join('\n')
   assert.deepEqual(parseDumpConfigRows(text), [
     { id: 'mosaic', name: 'dsh-mosaic' },
-    { id: 'superpowers', name: 'dsh-superpowers' },
     { id: 'background-jobs', name: 'dsh-view-background-jobs' },
   ])
 })
 
 test('assertBundleRows reports the missing row', () => {
   assert.throws(
-    () => assertBundleRows([{ id: 'mosaic', name: 'dsh-mosaic' }], [{ id: 'superpowers', name: 'dsh-superpowers' }]),
-    /superpowers/,
+    () => assertBundleRows([{ id: 'mosaic', name: 'dsh-mosaic' }], [{ id: 'background-jobs', name: 'dsh-view-background-jobs' }]),
+    /background-jobs/,
   )
 })
 

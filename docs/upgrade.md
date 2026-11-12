@@ -53,7 +53,7 @@ bash scripts/verify-local.sh
 然后手动做 Desktop 检查：
 
 1. 升级 DeepSeek Harness App，重启。
-2. 打开插件页，确认 `dsh-mosaic`、`dsh-superpowers`、`dsh-view-background-jobs` 都已加载。
+2. 打开插件页，确认 `dsh-mosaic` 和 `dsh-view-background-jobs` 都已加载。
 3. 打开 Background jobs 面板和 Mosaic 设置页。
 4. 让模型渲染一个 `dsh-view` 回答，确认工具卡片和围栏都正常。
 
@@ -61,11 +61,10 @@ bash scripts/verify-local.sh
 
 ## 5. 记录与发布
 
-三个包都记录已验证版本：
+两个包都记录已验证版本：
 
 ```sh
 npm run compat:record -- --dsh <version> --package dsh-mosaic
-npm run compat:record -- --dsh <version> --package dsh-superpowers
 npm run compat:record -- --dsh <version> --package dsh-view-background-jobs
 npm run compat:table
 ```
@@ -87,7 +86,7 @@ npm view dsh-mosaic version
 gh run list --workflow release.yml --limit 1
 ```
 
-`dsh-superpowers` 和 `dsh-view-background-jobs` 只 bump 版本、写 CHANGELOG，不打 tag、不发布。
+`dsh-view-background-jobs` 只 bump 版本、写 CHANGELOG，不打 tag、不发布。
 
 ## 6. 失败处理
 

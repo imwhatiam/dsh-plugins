@@ -8,11 +8,6 @@ const required = {
     'CHANGELOG.md', 'THIRD_PARTY_NOTICES.md',
     'lib/assets/mermaid.min.js', 'screenshots.json', 'assets/screenshots/preview.jpg',
   ],
-  'dsh-superpowers': [
-    'package.json', 'cordis.patch.yml', 'README.md', 'LICENSE',
-    'CHANGELOG.md', 'THIRD_PARTY_NOTICES.md',
-    'index.js', 'UPSTREAM.json', 'skills/brainstorming/SKILL.md',
-  ],
   'dsh-view-background-jobs': [
     'package.json', 'cordis.patch.yml', 'README.md', 'LICENSE',
     'CHANGELOG.md', 'index.js', 'client.js', 'locale/en.json',

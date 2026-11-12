@@ -12,5 +12,5 @@ test('--dry-run prints the profile manifest and does not touch DSH', () => {
   })
   const manifest = JSON.parse(output)
   assert.equal(manifest.dsh.profile.bundles.includes('@deepseek-ai/dsh-web-app'), true)
-  assert.equal(Object.keys(manifest.dependencies).length, 3)
+  assert.equal(Object.keys(manifest.dependencies).length, 2)
 })

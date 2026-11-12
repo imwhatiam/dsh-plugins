@@ -13,7 +13,6 @@ test('bumpVersion handles patch, minor, and major', () => {
 
 test('tagFor only tags the published package', () => {
   assert.equal(tagFor('dsh-mosaic', '1.1.5'), 'v1.1.5')
-  assert.equal(tagFor('dsh-superpowers', '1.0.2'), null)
   assert.equal(tagFor('dsh-view-background-jobs', '0.1.1'), null)
 })
 

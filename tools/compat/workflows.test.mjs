@@ -42,8 +42,3 @@ test('release publishes only dsh-mosaic from a v tag with OIDC', () => {
   assert.equal(release.permissions['id-token'], 'write')
   assert.match(release.jobs.publish.steps.map((s) => s.run).filter(Boolean).join('\n'), /npm publish --workspace dsh-mosaic/)
 })
-
-test('upstream sync targets dsh-superpowers', () => {
-  const sync = read('.github/workflows/upstream-sync.yml')
-  assert.match(sync.jobs['upstream-sync'].steps.map((s) => s.run).filter(Boolean).join('\n'), /-w dsh-superpowers/)
-})

@@ -15,7 +15,7 @@ const dryRun = args.includes('--dry-run')
 const keep = args.includes('--keep')
 const dshVersion = value('--dsh') ?? compat.dsh
 const dshBin = value('--dsh-bin') ?? process.env.DSH_BIN
-const packageNames = ['dsh-mosaic', 'dsh-superpowers', 'dsh-view-background-jobs']
+const packageNames = ['dsh-mosaic', 'dsh-view-background-jobs']
 
 function hasDshOnPath() {
   return spawnSync('dsh', ['--version'], { stdio: 'ignore' }).status === 0
@@ -114,7 +114,6 @@ try {
   const dump = runDsh(['--profile', 'probe', '--dump-config'], { DSH_HOME: home })
   assertBundleRows(parseDumpConfigRows(dump.stdout), [
     { id: 'mosaic', name: 'dsh-mosaic' },
-    { id: 'superpowers', name: 'dsh-superpowers' },
     { id: 'background-jobs', name: 'dsh-view-background-jobs' },
   ])
 
@@ -156,7 +155,7 @@ try {
 
   webChild.kill('SIGTERM')
 
-  if (/(dsh-mosaic|dsh-superpowers|dsh-view-background-jobs)[^\n]*error|error[^\n]*(dsh-mosaic|dsh-superpowers|dsh-view-background-jobs)/i.test(stderr)) {
+  if (/(dsh-mosaic|dsh-view-background-jobs)[^\n]*error|error[^\n]*(dsh-mosaic|dsh-view-background-jobs)/i.test(stderr)) {
     throw new Error(`plugin load error\n${stderr}`)
   }
 
